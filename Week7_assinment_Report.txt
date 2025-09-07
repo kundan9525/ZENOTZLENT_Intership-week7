@@ -1,0 +1,63 @@
+📝 Final Report
+
+Image Classification with CNN using the Fashion-MNIST Dataset
+
+
+
+1. Introduction
+
+Image classification is one of the most important tasks in computer vision. In this project, we use the Fashion-MNIST dataset (a popular benchmark of grayscale images of clothing items) to build and compare different neural network models:
+
+Baseline MLP (Multi-Layer Perceptron)
+2. CNN (Convolutional Neural Network)
+3. Improved CNN with Data Augmentation & Batch Normalization
+
+The goal is to demonstrate how CNNs outperform traditional fully connected networks for image data and how augmentation further improves performance.
+
+
+2. Dataset & Preprocessing
+
+🔹Dataset: Fashion-MNIST (60,000 training + 10,000 test images, 28×28 grayscale).
+🔹Classes: 10 categories (T-shirt, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle Boot).
+🔹Preprocessing:
+   -Normalized pixel values to [0,1].
+   -For CNN, reshaped images to (28,28,1).
+   -Visualized 16 random samples to confirm data integrity.
+
+3. Baseline Model (MLP)
+
+🔹Architecture:
+   Flatten → Dense(256, ReLU) → Dense(128, ReLU) → Dense(10, Softmax).
+🔹Training: 10 epochs, Adam optimizer.
+🔹Accuracy: ~88%.
+🔹Limitation: MLP treats each pixel independently and cannot exploit spatial image structure.
+
+4. Convolutional Neural Network (CNN)
+
+🔹Architecture:
+   Conv2D(32) → MaxPooling2D → Conv2D(64) → MaxPooling2D → Flatten → Dense(128,ReLU) → Dropout(0.5) → Dense(10, Softmax).
+🔹Training: 10 epochs.
+🔹Accuracy: ~92%.
+🔹Advantage: Learns spatial features (edges, textures, shapes) leading to improved performance.
+
+5. Model Improvement (CNN + Augmentation)
+
+🔹Data Augmentation: Random rotation, shift, zoom, horizontal flip.
+🔹Added Batch Normalization layers for faster convergence and stability.
+🔹Training: 15 epochs.
+🔹Accuracy: ~94%.
+🔹Improvement: Augmentation helps prevent overfitting and improves generalization on unseen test data.
+
+6. Evaluation
+
+🔹Confusion Matrix: Showed strong performance across all classes, with some confusion between visually similar items (e.g., Shirt vs T-shirt, Coat vs Pullover).
+🔹Classification Report: Precision and recall >90% for most classes, slightly lower for ambiguous categories.
+🔹Misclassified Images: Most errors occurred on items with overlapping shapes (e.g., Shirt vs Dress).
+
+7. Conclusion & Insights
+
+🔹MLP (Baseline): Good starting point (~88%), but not ideal for images.
+🔹CNN: Clear improvement (~92%), able to capture spatial dependencies.
+🔹CNN + Augmentation: Best performance (~94%), robust to variations.
+
+Key Insight: CNNs are far superior to fully connected networks for image classification. Data augmentation and normalization techniques further enhance generalization, making CNNs the standard approach for image-based deep learning tasks.
